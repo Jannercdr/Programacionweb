@@ -165,8 +165,9 @@ app.controller("RutasControlador", function ($scope, $timeout, ApiServicio) {
 
             if (!miMapa) {
                 miMapa = L.map("mapa-rutas").setView([6.2442, -75.5812], 13);
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: "&copy; OpenStreetMap contributors"
+                L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: "&copy; OpenStreetMap contributors",
+                    maxZoom: 19
                 }).addTo(miMapa);
             } else {
                 for (let i = 0; i < marcadores.length; i++) {

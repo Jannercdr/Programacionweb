@@ -23,4 +23,4 @@ js/
 
 ## Ejecución
 1. Iniciar la API en `http://localhost:8080` (la URL se configura en `js/app.js`).
-2. Abrir `index.html` en el navegador o con Live Server.
+2. Abrir `index.html` con Live Server (VS Code). No abrirlo con doble clic: OpenStreetMap bloquea el mapa cuando la página se abre como archivo (`file://`).
