@@ -1,26 +1,46 @@
-app.factory("ApiServicio", ["$http", "URL_API", function ($http, URL_API) {
+app.service("ApiServicio", function ($http, URL_API) {
 
-    const crud = (recurso) => ({
-        listar: () => $http.get(`${URL_API}/${recurso}/`).then(r => r.data),
-        obtener: (id) => $http.get(`${URL_API}/${recurso}/${id}`).then(r => r.data),
-        agregar: (entidad) => $http.post(`${URL_API}/${recurso}/`, entidad).then(r => r.data),
-        modificar: (entidad) => $http.put(`${URL_API}/${recurso}/`, entidad).then(r => r.data),
-        eliminar: (id) => $http.delete(`${URL_API}/${recurso}/${id}`).then(r => r.data)
-    });
-
-    const rutas = crud("rutas");
-    rutas.listarPorCiudad = (idCiudad) =>
-        $http.get(`${URL_API}/rutas/ciudad/${idCiudad}`).then(r => r.data);
-
-    const paradas = crud("paradas");
-    paradas.listarPorRuta = (idRuta) =>
-        $http.get(`${URL_API}/paradas/ruta/${idRuta}`).then(r => r.data);
-
-    return {
-        tipos: crud("tipos"),
-        paises: crud("paises"),
-        ciudades: crud("ciudades"),
-        rutas: rutas,
-        paradas: paradas
+    // Ciudades
+    this.listarCiudades = function () {
+        return $http.get(URL_API + "/ciudades/");
     };
-}]);
+
+    // Tipos
+    this.listarTipos = function () {
+        return $http.get(URL_API + "/tipos/");
+    };
+
+    // Rutas
+    this.listarRutasPorCiudad = function (idCiudad) {
+        return $http.get(URL_API + "/rutas/ciudad/" + idCiudad);
+    };
+
+    this.agregarRuta = function (ruta) {
+        return $http.post(URL_API + "/rutas/", ruta);
+    };
+
+    this.modificarRuta = function (ruta) {
+        return $http.put(URL_API + "/rutas/", ruta);
+    };
+
+    this.eliminarRuta = function (id) {
+        return $http.delete(URL_API + "/rutas/" + id);
+    };
+
+    // Paradas
+    this.listarParadasPorRuta = function (idRuta) {
+        return $http.get(URL_API + "/paradas/ruta/" + idRuta);
+    };
+
+    this.agregarParada = function (parada) {
+        return $http.post(URL_API + "/paradas/", parada);
+    };
+
+    this.modificarParada = function (parada) {
+        return $http.put(URL_API + "/paradas/", parada);
+    };
+
+    this.eliminarParada = function (id) {
+        return $http.delete(URL_API + "/paradas/" + id);
+    };
+});

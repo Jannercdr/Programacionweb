@@ -14,11 +14,6 @@
     <div class="container-fluid py-3">
         <h1 class="text-center text-primary fw-bold mb-4">Rutas Turísticas</h1>
 
-        <div ng-show="mensaje" class="alert alert-{{tipoMensaje}} alert-dismissible">
-            {{mensaje}}
-            <button type="button" class="btn-close" ng-click="mensaje = null"></button>
-        </div>
-
         <div class="row g-3">
 
             <div class="col-md-4 col-lg-3">
@@ -27,11 +22,9 @@
                         1. Seleccione Ciudad
                     </div>
                     <div class="card-body p-2">
-                        <input type="text" class="form-control form-control-sm mb-2"
-                               placeholder="Buscar ciudad..." ng-model="filtroCiudad">
                         <div class="list-group">
                             <button type="button" class="list-group-item list-group-item-action"
-                                    ng-repeat="c in ciudades | filter:{nombre: filtroCiudad}"
+                                    ng-repeat="c in ciudades"
                                     ng-class="{active: c.id === ciudadSeleccionada.id}"
                                     ng-click="seleccionarCiudad(c)">
                                 <div class="fw-semibold">{{c.nombre}}</div>
@@ -57,21 +50,21 @@
                     </div>
                     <div class="card-body">
 
-                        <form ng-show="rutaEdicion" name="frmRuta" class="formulario-edicion row g-2 align-items-center mb-3"
+                        <form ng-show="ruta" name="frmRuta" class="formulario-edicion row g-2 align-items-center mb-3"
                               ng-submit="guardarRuta()" novalidate>
                             <div class="col-md-4">
                                 <input type="text" class="form-control form-control-sm" placeholder="Nombre de la ruta"
-                                       ng-model="rutaEdicion.nombre" required>
+                                       ng-model="ruta.nombre" required>
                             </div>
                             <div class="col-md-2">
-                                <select class="form-select form-select-sm" ng-model="rutaEdicion.tipo"
+                                <select class="form-select form-select-sm" ng-model="ruta.tipo"
                                         ng-options="t as t.nombre for t in tipos track by t.id" required>
                                     <option value="">Tipo...</option>
                                 </select>
                             </div>
                             <div class="col-md-4">
                                 <input type="text" class="form-control form-control-sm" placeholder="Descripción"
-                                       ng-model="rutaEdicion.descripcion">
+                                       ng-model="ruta.descripcion">
                             </div>
                             <div class="col-md-2 text-end">
                                 <button type="submit" class="btn btn-success btn-sm" ng-disabled="frmRuta.$invalid">Guardar</button>
@@ -115,36 +108,35 @@
                     </div>
                     <div class="card-body">
 
-                        <form ng-show="paradaEdicion" name="frmParada" class="formulario-edicion row g-2 align-items-center mb-3"
+                        <form ng-show="parada" name="frmParada" class="formulario-edicion row g-2 align-items-center mb-3"
                               ng-submit="guardarParada()" novalidate>
                             <div class="col-md-1">
                                 <input type="number" min="1" class="form-control form-control-sm" placeholder="Orden"
-                                       ng-model="paradaEdicion.orden" required>
+                                       ng-model="parada.orden" required>
                             </div>
                             <div class="col-md-3">
                                 <input type="text" class="form-control form-control-sm" placeholder="Nombre parada"
-                                       ng-model="paradaEdicion.nombre" required>
+                                       ng-model="parada.nombre" required>
                             </div>
                             <div class="col-md-2">
                                 <input type="number" step="any" class="form-control form-control-sm" placeholder="Latitud"
-                                       ng-model="paradaEdicion.latitud" required>
+                                       ng-model="parada.latitud" required>
                             </div>
                             <div class="col-md-2">
                                 <input type="number" step="any" class="form-control form-control-sm" placeholder="Longitud"
-                                       ng-model="paradaEdicion.longitud" required>
+                                       ng-model="parada.longitud" required>
                             </div>
                             <div class="col-md-1">
                                 <input type="number" min="0" class="form-control form-control-sm" placeholder="Min."
-                                       ng-model="paradaEdicion.tiempo">
+                                       ng-model="parada.tiempo">
                             </div>
                             <div class="col-md-3">
                                 <input type="text" class="form-control form-control-sm" placeholder="Descripción corta"
-                                       ng-model="paradaEdicion.descripcion">
+                                       ng-model="parada.descripcion">
                             </div>
                             <div class="col-12">
                                 <button type="submit" class="btn btn-success btn-sm" ng-disabled="frmParada.$invalid">Guardar</button>
                                 <button type="button" class="btn btn-secondary btn-sm" ng-click="cancelarParada()">X</button>
-                                <small class="text-muted ms-2">Sugerencia: haga clic en el mapa para tomar las coordenadas.</small>
                             </div>
                         </form>
 
