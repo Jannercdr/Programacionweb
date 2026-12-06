@@ -1,6 +1,5 @@
-# Parcial 5 - Rutas Turísticas - Cliente Web
+# Parcial 5 - Rutas Turísticas 
 
-Cliente web de la API de Rutas Turísticas hecho con HTML, CSS (Bootstrap), AngularJS y Leaflet.
 
 ## Funcionalidades
 - Listar las ciudades y seleccionar una
